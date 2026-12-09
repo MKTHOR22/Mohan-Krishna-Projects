@@ -32,9 +32,11 @@ Please note, the code and data of my TiHAN projects belong to TiHAN, so I cannot
 
 ## Achievements
 
-1. All India Finalist and Runner Up, Smart India Hackathon 2024 (ISRO problem statement). Our team was shortlisted to interact with the Prime Minister of India.
-2. All India Finalist and Top 7, NASA International Space Apps Challenge 2024
-3. Winner, Value Laden Web App Developer Challenge 2024
+1. Research Contribution Award 2025–26, TiHAN IIT Hyderabad, for the Software Defined Vehicle team. Presented by the Project Director, TiHAN IIT Hyderabad.
+2. All India Finalist and Runner Up, Smart India Hackathon 2024 (ISRO problem statement). Our team was shortlisted to interact with the Prime Minister of India.
+3. All India Finalist and Top 7, NASA International Space Apps Challenge 2024
+4. Winner, Value Laden Web App Developer Challenge 2024
+5. Participant, Bharatiya Antariksh Hackathon 2024 (ISRO)
 
 ## Education
 
