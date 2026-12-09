@@ -1,30 +1,39 @@
 # 2. Reasoning to Trajectory Driving Model
 
-**Where:** TiHAN, IIT Hyderabad · **Role:** implemented training, debugged and improved the model
-**Tech:** PyTorch, vision language model backbone, trajectory expert, multi GPU training (8 GPUs)
+**Where:** TiHAN, IIT Hyderabad
+**My role:** I set up the training, found and fixed bugs and improved the results
+**Tools:** PyTorch, VLM backbone, trajectory expert, training on 8 GPUs
 
-## Problem
-End to end driving models predict a path but do not say *why*. We want a model that first writes a short reasoning (chain of causation, e.g. "pedestrian crossing ahead, so slow down") and then predicts the future trajectory based on that reasoning.
+## The problem
 
-## What I built
+Normal end to end driving models give a path but do not say why. We wanted a model which first writes a short reason (for example, "signal is red, so slow down") and then gives the future path based on that reason.
+
+![Reasoning and trajectory example](../images/reasoning_trajectory_example.jpg)
+
+## How it works
+
 ```mermaid
 flowchart LR
     A[Camera images] --> B[VLM backbone]
-    N[Navigation command<br/>+ past path] --> B
-    B --> C[Reasoning text<br/>chain of causation]
+    N[Navigation command<br/>and past path] --> B
+    B --> C[Reasoning text]
     B --> D[Trajectory expert]
-    C -.conditions.-> D
-    D --> E[Future trajectory<br/>waypoints]
+    C -.guides.-> D
+    D --> E[Future path<br/>waypoints]
 ```
 
-- Implemented a reasoning to trajectory model in the style of NVIDIA Alpamayo, trained with the labels from [Project 1](01_vlm_driving_annotation.md).
-- Multi GPU training on 8 GPUs with checkpoint and resume.
-- **Found and fixed a gradient leak bug:** gradients from the trajectory loss were flowing back into the reasoning part where they should not. Fixing it improved trajectory learning.
-- **Fixed learning rate schedule issues** that were causing a regression after resume.
+## What I did
+
+1. Implemented a reasoning to trajectory model similar to NVIDIA Alpamayo, trained using the labels from [Project 1](01_vlm_driving_annotation.md).
+2. Ran multi GPU training on 8 GPUs with proper checkpoint and resume.
+3. **Found and fixed a gradient leak bug.** The path loss was wrongly changing the reasoning part of the model. After the fix, the path learning became better.
+4. **Fixed learning rate schedule issues** which were making the model worse after resuming training.
 
 ## Results
-- Trajectory error (ADE) lower than the baseline model after the fixes
-- Model tested in closed loop simulation ([Project 3](03_closed_loop_sim_and_rl.md))
 
-## What I learned
-When a result looks weak, check your own code (loss wiring, schedules, resume logic) before blaming the model.
+1. Path error (ADE) came lower than the baseline model after the fixes
+2. The model was then tested in closed loop simulation, see [Project 3](03_closed_loop_sim_and_rl.md)
+
+## What I learnt
+
+When the result is not good, first check our own code (loss, schedule, resume logic) before saying the model is weak.

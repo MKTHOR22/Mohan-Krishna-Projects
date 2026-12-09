@@ -1,29 +1,40 @@
-# 1. Large Scale VLM Annotation Pipeline for Driving Data
+# 1. VLM Based Annotation Pipeline for Driving Data
 
-**Where:** TiHAN, IIT Hyderabad · **Role:** designed and built the pipeline, ran it at scale
-**Tech:** Python, Qwen-VL (vision language model), vLLM, multi GPU inference
+**Where:** TiHAN, IIT Hyderabad
+**My role:** I designed the pipeline, wrote the code and ran it on the full data
+**Tools:** Python, Qwen VLM, vLLM, multi GPU inference
 
-## Problem
-To train a driving model that can *explain* its decisions, every driving clip needs labels like "what is in the scene" and "what should the car do and why". Labelling hundreds of thousands of clips by hand is not possible.
+## The problem
+
+We wanted to train a driving model which can also tell why it is taking a decision. For that, every driving clip needs labels like what is there in the scene, what the car should do and why. Doing this by hand for lakhs of clips is not possible.
 
 ## What I built
-A **two stage annotation pipeline** using a vision language model:
+
+I built a two stage pipeline using a vision language model (VLM).
 
 ```mermaid
 flowchart LR
-    A[Driving clips<br/>camera frames + ego path] --> B[Stage 1: Scene understanding<br/>22 closed set questions<br/>VLM]
-    B --> C[Stage 2: Decision making<br/>11 fields<br/>rules + VLM]
+    A[Driving clips<br/>camera frames and ego path] --> B[Stage 1<br/>Scene understanding<br/>22 fixed questions]
+    B --> C[Stage 2<br/>Decision making<br/>11 fields]
     A --> C
     C --> D[Reasoning labels<br/>for model training]
 ```
 
-- **Stage 1, scene understanding:** the VLM answers 22 fixed questions per clip (traffic light, signs, pedestrians, parked vehicles, construction zone, intersection type, traffic density and more). Fixed answer options keep the labels clean and easy to check.
-- **Stage 2, decision making:** a hybrid of geometry rules and the VLM produces 11 fields: speed action, steering action, path intent, target speed, reason, critical object, risk level, need to stop, rationale and next plan.
-- **Production engineering:** resumable chunked runs (safe restart after crash), image checks before batching, bad file skipping, bounded memory, and parallel runs on multiple GPUs.
+**Stage 1, scene understanding.** For every clip the VLM answers 22 fixed questions like traffic signal state, signs, pedestrians and cyclists, parked vehicles, construction zone, type of junction and traffic density. Each question has fixed answer options, so the labels stay clean and easy to check.
+
+**Stage 2, decision making.** Here I used simple rules from the car's path plus the VLM to fill 11 fields: speed action, steering action, path intent, target speed, main reason, critical object, risk level, need to stop, rationale and next plan.
+
+**Running it at scale.** The job ran for many hours on many GPUs, so I made it safe to restart after a crash, checked images before sending them to the model, skipped broken files and kept memory usage in control.
+
+![Example output](../images/annotation_example.jpg)
+
+*The image above shows the label format on a public KITTI image. The real TiHAN outputs are not shared.*
 
 ## Results
-- **664K driving records** annotated from public datasets (including Waymo and CoVLA) and Indian road and campus data
-- Labels used directly for training the reasoning to trajectory model ([Project 2](02_reasoning_to_trajectory_model.md))
 
-## What I learned
-Closed set questions beat free text for large scale labelling. Making long GPU jobs restart-safe matters more than raw speed.
+1. Labelled **664K driving records** from public datasets (Waymo, CoVLA) and Indian road and campus data
+2. These labels are directly used to train the reasoning to trajectory model in [Project 2](02_reasoning_to_trajectory_model.md)
+
+## What I learnt
+
+For large labelling jobs, fixed answer questions work much better than free text. And for long GPU jobs, making the run restart safe is more important than speed.

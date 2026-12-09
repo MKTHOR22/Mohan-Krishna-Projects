@@ -1,29 +1,37 @@
 # 3. Closed Loop Simulation Testing and RL Post Training
 
-**Where:** TiHAN, IIT Hyderabad · **Role:** ran closed loop tests, analysed failures, added fixes, ran RL post training
-**Tech:** NVIDIA AlpaSim, AlpaGym, PyTorch, GRPO, DAPO
+**Where:** TiHAN, IIT Hyderabad
+**My role:** I ran the simulation tests, found why the car was drifting, added fixes and did RL training
+**Tools:** NVIDIA AlpaSim, AlpaGym, PyTorch, GRPO, DAPO
 
-## Problem
-A model that scores well on offline data can still **drift** when it drives on its own, because small errors add up and the car reaches states never seen in training.
+## The problem
+
+A model can give good numbers on recorded data but still drift when it drives on its own. Small mistakes keep adding up and the car reaches places it never saw in training.
 
 ## What I did
+
 ```mermaid
 flowchart LR
-    A[Trained model] --> B[Closed loop drive<br/>in AlpaSim]
-    B --> C[Failure analysis<br/>drift, lane exits]
-    C --> D[Training fixes<br/>recovery augmentation<br/>curvature normalisation<br/>trajectory loss weight]
+    A[Trained model] --> B[Model drives itself<br/>in AlpaSim]
+    B --> C[Find the problem<br/>drift, going out of lane]
+    C --> D[Training fixes]
     D --> A
-    A --> E[RL post training<br/>GRPO / DAPO in AlpaGym]
+    A --> E[RL post training<br/>GRPO and DAPO in AlpaGym]
     E --> B
 ```
 
-- Ran the model in **NVIDIA AlpaSim** (neural reconstructed driving scenes) and analysed why it drifted.
-- Added three training fixes: **recovery augmentation** (teach the car to come back to the lane), **curvature normalisation** and **trajectory loss weighting**.
-- **RL post training** with GRPO and DAPO in AlpaGym to reduce closed loop drift further.
+1. Tested the model in **NVIDIA AlpaSim**, where the model drives in reconstructed real driving scenes, and found out why it was drifting.
+2. Added three training fixes:
+   * **Recovery augmentation**, so the model learns how to come back to the lane
+   * **Curvature normalisation**
+   * **Trajectory loss weighting**
+3. Did **RL post training** with GRPO and DAPO in AlpaGym to reduce the drift further.
 
 ## Results
-- Lower ADE than the baseline, and much tighter lane tracking in closed loop
-- Found a domain gap on scenes very different from the training data, which guided the next data plan
 
-## What I learned
-Open loop metrics are not enough. Closed loop testing finds the real problems.
+1. Lower ADE than the baseline model and much better lane keeping in closed loop
+2. Found that the model struggles on scenes very different from the training data. This helped us plan the next data collection.
+
+## What I learnt
+
+Testing only on recorded data is not enough. Closed loop testing shows the real problems.

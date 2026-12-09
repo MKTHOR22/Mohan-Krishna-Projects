@@ -1,21 +1,24 @@
 # 5. Chand Vardhani: Lunar Image Enhancement
 
-**Event:** Smart India Hackathon 2024, ISRO problem statement · **Result:** 🏆 All India Finalist and **Runner Up**, shortlisted to interact with the Prime Minister of India
-**Tech:** TensorFlow, OpenCV, QGIS, Python
+**Event:** Smart India Hackathon 2024, ISRO problem statement
+**Result:** All India Finalist and **Runner Up**. Our team was shortlisted to interact with the Prime Minister of India.
+**Tools:** TensorFlow, OpenCV, QGIS, Python
 
-## Problem
-Lunar images are often low resolution and noisy, which makes it hard to study the surface.
+## The problem
+
+Images of the Moon's surface are often low in resolution and have a lot of noise. Because of this, scientists find it hard to study the surface properly.
 
 ## What we built
+
 ```mermaid
 flowchart LR
     A[Raw lunar image] --> B[Noise removal model]
     B --> C[Super resolution model]
-    C --> D[Automated QGIS processing]
-    D --> E[Enhanced map ready image]
+    C --> D[Automatic QGIS processing]
+    D --> E[Clear, map ready image]
 ```
 
-- Deep learning models for **super resolution** and **noise removal** of lunar images
-- Automated QGIS processing of the output
+1. Deep learning models for **super resolution** and **noise removal** of lunar images
+2. Automatic processing of the output in QGIS, so the final image is ready for mapping
 
-<!-- TODO: add your role in the team, a before/after image, and a link to the code if you have it -->
+<!-- TODO Mohan: add your role in the team, one before and after image, and the code link if you have it -->
